@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mickey Vape</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;padding-bottom:70px}
+#age{position:fixed;inset:0;background:#0b0b12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:99}
+#age button{padding:12px 28px;border-radius:12px;border:none;font-size:16px}
+#yes{background:#a855f7;color:#fff}#no{background:#333;color:#fff}
+header{display:flex;justify-content:space-between;padding:14px;font-weight:700;letter-spacing:1px;color:#d8b4fe}
+.promo{background:linear-gradient(90deg,#7c3aed,#ec4899);padding:10px;text-align:center;font-weight:600;font-size:14px}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto}
+nav button{background:#1c1c2b;color:#fff;border:1px solid #333;border-radius:20px;padding:8px 14px;white-space:nowrap;font-size:13px}
+nav button.active{background:#a855f7;border-color:#a855f7}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#16161f;border-radius:16px;padding:12px;border:1px solid #2a2a3a}
+.card h4{font-size:14px;margin-bottom:6px}
+.price{color:#f0abfc;font-weight:700;margin-bottom:8px;font-size:14px}
+.card button{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:9px;font-weight:600;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a}
+.bottom button{flex:1;background:none;color:#aaa;border:none;padding:12px 0;font-size:12px}
+.bottom button.active{color:#d8b4fe}
+</style>
+</head>
+<body>
+
+<div id="age">
+  <h2 style="font-size:40px;color:#d8b4fe">18+</h2>
+  <p>Вам есть 18 лет?</p>
+  <button id="yes">Мне 18+</button>
+  <button id="no">Нет</button>
+</div>
+
+<header>
+  <span>MICKEY VAPE</span>
+  <span id="uname"></span>
+</header>
+
+<div class="promo">🔥 -10% по воскресеньям на POD-системы</div>
+
+<nav>
+  <button data-cat="all" class="active">Все</button>
+  <button data-cat="Одноразки">Одноразки</button>
+  <button data-cat="POD-системы">POD</button>
+  <button data-cat="Жидкости">Жидкости</button>
+</nav>
+
+<main id="products"></main>
+
+<div class="bottom">
+  <button class="active">🏠 Каталог</button>
+  <button onclick="alert('Акции: -10% каждое воскресенье. Розыгрыш 5 Elfbar среди подписчиков.')">🎁 Акции</button>
+  <button onclick="alert('1 этаж, вход справа от магазина. 10:00–22:00. t.me/mickeyvapee')">📍 Шоп</button>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand();
+  if (tg.initDataUnsafe?.user) document.getElementById('uname').textContent = tg.initDataUnsafe.user.first_name || '';
+}
+const age = document.getElementById('age');
+if (localStorage.getItem('ageOk')) age.style.display='none';
+document.getElementById('yes').onclick = () => { localStorage.setItem('ageOk','1'); age.style.display='none'; };
+document.getElementById('no').onclick = () => { if(tg) tg.close(); };
+
+const products = [
+  {id:1,name:'Elfbar BC5000',cat:'Одноразки',price:25,flavors:['Арбуз','Манго','Кола']},
+  {id:2,name:'Voopoo Drag 4',cat:'POD-системы',price:60,flavors:['Black','Blue']},
+  {id:3,name:'Жидкость 30мл',cat:'Жидкости',price:15,flavors:['Ментол','Клубника']},
+  {id:4,name:'Elfbar 1500',cat:'Одноразки',price:15,flavors:['Виноград','Ледяной']},
+  {id:5,name:'Vaporesso Xros',cat:'POD-системы',price:55,flavors:['Silver']},
+  {id:6,name:'Жидкость 60мл',cat:'Жидкости',price:25,flavors:['Табак','Персик']}
+];
+
+let cat='all';
+function render(){
+  const list = cat==='all' ? products : products.filter(p=>p.cat===cat);
+  document.getElementById('products').innerHTML = list.map(p=>`
+    <div class="card">
+      <h4>${p.name}</h4>
+      <div class="price">${p.price} BYN</div>
+      <button onclick="book(${p.id})">Забронировать</button>
+    </div>`).join('');
+}
+render();
+
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); cat=b.dataset.cat; render();
+  };
+});
+
+function book(id){
+  const p=products.find(x=>x.id===id);
+  if(tg && tg.sendData){ tg.sendData(JSON.stringify({action:'book',id:p.id,name:p.name,flavor:p.flavors[0]})); }
+  alert('Заявка: '+p.name+'. Мы свяжемся с вами.');
+}
+</script>
+</body>
+</html>
