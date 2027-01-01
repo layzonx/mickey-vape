@@ -7,23 +7,38 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;padding-bottom:70px}
+body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;padding-bottom:130px}
 #age{position:fixed;inset:0;background:#0b0b12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:99}
 #age button{padding:12px 28px;border-radius:12px;border:none;font-size:16px}
 #yes{background:#a855f7;color:#fff}#no{background:#333;color:#fff}
-header{display:flex;justify-content:space-between;padding:14px;font-weight:700;letter-spacing:1px;color:#d8b4fe}
-.promo{background:linear-gradient(90deg,#7c3aed,#ec4899);padding:10px;text-align:center;font-weight:600;font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;background:#0b0b12;z-index:10;border-bottom:1px solid #222}
+header img{width:36px;height:36px;border-radius:50%}
+header .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px;color:#d8b4fe}
+.promo{background:linear-gradient(90deg,#7c3aed,#ec4899);padding:10px;text-align:center;font-weight:600;font-size:13px}
 nav{display:flex;gap:8px;padding:12px;overflow-x:auto}
 nav button{background:#1c1c2b;color:#fff;border:1px solid #333;border-radius:20px;padding:8px 14px;white-space:nowrap;font-size:13px}
 nav button.active{background:#a855f7;border-color:#a855f7}
 main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#16161f;border-radius:16px;padding:12px;border:1px solid #2a2a3a}
-.card h4{font-size:14px;margin-bottom:6px}
+.card{background:#16161f;border-radius:16px;padding:10px;border:1px solid #2a2a3a;position:relative;display:flex;flex-direction:column}
+.card .img{width:100%;height:110px;border-radius:10px;background:#22222e;object-fit:cover;margin-bottom:8px}
+.card h4{font-size:13px;margin-bottom:4px;line-height:1.3;min-height:34px}
 .price{color:#f0abfc;font-weight:700;margin-bottom:8px;font-size:14px}
-.card button{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:9px;font-weight:600;font-size:13px}
-.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a}
-.bottom button{flex:1;background:none;color:#aaa;border:none;padding:12px 0;font-size:12px}
+.card .btn{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:8px;font-weight:600;font-size:12px}
+.card .btn.secondary{background:#2a2a3a;margin-top:6px}
+.fav{position:absolute;top:14px;right:14px;background:#000a;border:none;border-radius:50%;width:30px;height:30px;color:#ff5c8a;font-size:16px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a;z-index:20}
+.bottom button{flex:1;background:none;color:#aaa;border:none;padding:10px 0;font-size:11px;position:relative}
 .bottom button.active{color:#d8b4fe}
+.badge{position:absolute;top:4px;right:22%;background:#ec4899;color:#fff;border-radius:10px;font-size:10px;padding:1px 5px}
+.screen{padding:16px}
+.screen h3{margin-bottom:12px;color:#d8b4fe}
+.shop-item{background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.4}
+.shop-item b{color:#f0abfc}
+.cart-row{display:flex;justify-content:space-between;align-items:center;background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px}
+.cart-row button{background:#2a2a3a;color:#fff;border:none;border-radius:8px;padding:6px 10px}
+select{width:100%;padding:10px;border-radius:10px;background:#1c1c2b;color:#fff;border:1px solid #333;margin:10px 0;font-size:13px}
+.order-btn{width:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px}
+.note{font-size:11px;color:#aaa;margin-top:8px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -36,25 +51,24 @@ main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 </div>
 
 <header>
-  <span>MICKEY VAPE</span>
-  <span id="uname"></span>
+  <div class="brand"><img src="img/logo.png" onerror="this.style.display='none'"> MICKEY VAPE</div>
+  <span id="uname" style="font-size:12px;color:#aaa"></span>
 </header>
 
 <div class="promo">🔥 -10% по воскресеньям на POD-системы</div>
 
-<nav>
-  <button data-cat="all" class="active">Все</button>
-  <button data-cat="Одноразки">Одноразки</button>
-  <button data-cat="POD-системы">POD</button>
-  <button data-cat="Жидкости">Жидкости</button>
-</nav>
-
-<main id="products"></main>
+<div id="mainWrap">
+  <nav id="cats"></nav>
+  <main id="products"></main>
+</div>
 
 <div class="bottom">
-  <button class="active">🏠 Каталог</button>
-  <button onclick="alert('Акции: -10% каждое воскресенье. Розыгрыш 5 Elfbar среди подписчиков.')">🎁 Акции</button>
-  <button onclick="alert('1 этаж, вход справа от магазина. 10:00–22:00. t.me/mickeyvapee')">📍 Шоп</button>
+  <button data-tab="catalog" class="active">🏠 Каталог</button>
+  <button data-tab="fav">♥ Избранное</button>
+  <button data-tab="cart">🛒 Корзина<span class="badge" id="cartBadge" style="display:none">0</span></button>
+  <button data-tab="promo">🎁 Акции</button>
+  <button data-tab="shops">📍 Точки</button>
+  <button data-tab="profile">👤 Профиль</button>
 </div>
 
 <script>
@@ -67,39 +81,194 @@ if (localStorage.getItem('ageOk')) age.style.display='none';
 document.getElementById('yes').onclick = () => { localStorage.setItem('ageOk','1'); age.style.display='none'; };
 document.getElementById('no').onclick = () => { if(tg) tg.close(); };
 
-const products = [
-  {id:1,name:'Elfbar BC5000',cat:'Одноразки',price:25,flavors:['Арбуз','Манго','Кола']},
-  {id:2,name:'Voopoo Drag 4',cat:'POD-системы',price:60,flavors:['Black','Blue']},
-  {id:3,name:'Жидкость 30мл',cat:'Жидкости',price:15,flavors:['Ментол','Клубника']},
-  {id:4,name:'Elfbar 1500',cat:'Одноразки',price:15,flavors:['Виноград','Ледяной']},
-  {id:5,name:'Vaporesso Xros',cat:'POD-системы',price:55,flavors:['Silver']},
-  {id:6,name:'Жидкость 60мл',cat:'Жидкости',price:25,flavors:['Табак','Персик']}
+const PRODUCTS = [
+  // Жидкости
+  {id:1,name:'Жидкость Glitch Sauce',cat:'Жидкости',price:40},
+  {id:2,name:'Жидкость Catswill',cat:'Жидкости',price:35},
+  {id:3,name:'Жидкость Lost Mary',cat:'Жидкости',price:32},
+  {id:4,name:'Жидкость Chrome',cat:'Жидкости',price:32},
+  {id:5,name:'Жидкость Rell Eazy',cat:'Жидкости',price:36},
+  {id:6,name:'Жидкость Monkey Premium',cat:'Жидкости',price:45},
+  {id:7,name:'Жидкость Monkey Kislo',cat:'Жидкости',price:42},
+  {id:8,name:'Жидкость Monkey Vape',cat:'Жидкости',price:42},
+  {id:9,name:'Жидкость Monkey Ice Mint',cat:'Жидкости',price:42},
+  {id:10,name:'Жидкость Elfliq OGGO',cat:'Жидкости',price:38},
+  {id:11,name:'Жидкость Elfliq',cat:'Жидкости',price:36},
+  {id:12,name:'Жидкость Hotspot',cat:'Жидкости',price:38},
+  // Многоразовые POD
+  {id:20,name:'Voopoo Vmate i3',cat:'Многоразовые POD',price:65},
+  {id:21,name:'Vaporesso Xros 5 Nano',cat:'Многоразовые POD',price:125},
+  {id:22,name:'Vaporesso Xros 5 Mini',cat:'Многоразовые POD',price:70},
+  {id:23,name:'Vaporesso Xros 6 Mini',cat:'Многоразовые POD',price:79},
+  {id:24,name:'Vaporesso Xros 6',cat:'Многоразовые POD',price:99},
+  {id:25,name:'Vaporesso Xros Pro 2',cat:'Многоразовые POD',price:165},
+  {id:26,name:'Geekvape Aegis Hero 5',cat:'Многоразовые POD',price:120},
+  {id:27,name:'Elfbar ELFX 2',cat:'Многоразовые POD',price:65},
+  {id:28,name:'Elfbar ELFX Ultra',cat:'Многоразовые POD',price:110},
+  {id:29,name:'Elfbar ELFX Mini',cat:'Многоразовые POD',price:39},
+  // Одноразки
+  {id:40,name:'Monkey Vape 8000',cat:'Одноразки',price:50},
+  {id:41,name:'Vozol Star 15000',cat:'Одноразки',price:60},
+  {id:42,name:'Flora 18000',cat:'Одноразки',price:60},
+  {id:43,name:'Elf Bar 1500',cat:'Одноразки',price:25},
+  {id:44,name:'Vozol Neon 8000',cat:'Одноразки',price:50},
+  {id:45,name:'Elf Bar BC10000',cat:'Одноразки',price:55},
+  {id:46,name:'IDBAR RANDM X2 15000',cat:'Одноразки',price:66},
+  // Картриджи
+  {id:60,name:'Картридж Voopoo Vmate 0.7',cat:'Картриджи',price:16},
+  {id:61,name:'Картридж OXVA Xlim 0.6',cat:'Картриджи',price:16},
+  {id:62,name:'Картридж OXVA Xlim 0.4 Top Fill',cat:'Картриджи',price:16},
+  {id:63,name:'Картридж Vaporesso Luxe X 0.6',cat:'Картриджи',price:15.5},
+  {id:64,name:'Картридж Vaporesso Luxe X Dual Mesh 0.4',cat:'Картриджи',price:15.5},
+  {id:65,name:'Картридж Vaporesso Xros 0.4',cat:'Картриджи',price:16},
+  {id:66,name:'Картридж Vaporesso Xros 0.6',cat:'Картриджи',price:16},
+  {id:67,name:'Картридж Vaporesso Xros 0.8',cat:'Картриджи',price:15.5},
+  // Паучи
+  {id:80,name:'Никотиновые паучи Iceburn',cat:'Паучи',price:18},
+  {id:81,name:'Никотиновые паучи Glitch',cat:'Паучи',price:20},
+  // Кальян
+  {id:100,name:'Табак Северный',cat:'Кальян',price:35},
+  {id:101,name:'Табак Black Burn 25г',cat:'Кальян',price:13},
+  {id:102,name:'Табак Darkside 30г',cat:'Кальян',price:13},
+  {id:103,name:'Табак DEUS',cat:'Кальян',price:42},
+  {id:104,name:'Табак Spectrum',cat:'Кальян',price:43},
+  {id:105,name:'Табак Must Have 25г',cat:'Кальян',price:12.5},
+  {id:106,name:'Табак Must Have 125г',cat:'Кальян',price:39.5},
+  {id:107,name:'Уголь Cocoloco 180г',cat:'Кальян',price:9},
+  {id:108,name:'Уголь Cocoloco 1кг',cat:'Кальян',price:27},
+  {id:109,name:'Чаша для кальяна',cat:'Кальян',price:15},
+  {id:110,name:'Щипцы для кальяна',cat:'Кальян',price:15},
+  {id:111,name:'Кальян в ассортименте',cat:'Кальян',price:120}
 ];
 
-let cat='all';
-function render(){
-  const list = cat==='all' ? products : products.filter(p=>p.cat===cat);
-  document.getElementById('products').innerHTML = list.map(p=>`
+const SHOPS = [
+  'г. Боровляны, ул. Березовая Роща, 108 — 1 этаж, вход справа от магазина «Мила»',
+  'г. Минск, ул. Якуба Коласа, 37 — вход со стороны ул. Богдана Хмельницкого',
+  'г. Минск, ул. Жореса Алферова, 10 — вход со стороны двора дома «Фиджи»',
+  'г. Минск, ул. Леонида Левина, 9 — вход со стороны ул. Левина, около Ozon',
+  'г. Минск, пр-т Пушкина, 12а — кассовая зона магазина «Копеечка»',
+  'г. Минск, пр-т Любимова, 17 (ТЦ «Брест») — кассовая зона магазина «ГИППО»'
+];
+
+const CATS = ['Все','Жидкости','Многоразовые POD','Одноразки','Картриджи','Паучи','Кальян'];
+let cat = 'Все';
+
+let cart = JSON.parse(localStorage.getItem('cart') || '{}');
+let favs = JSON.parse(localStorage.getItem('favs') || '[]');
+
+function saveCart(){ localStorage.setItem('cart', JSON.stringify(cart)); updateBadge(); }
+function saveFavs(){ localStorage.setItem('favs', JSON.stringify(favs)); }
+function updateBadge(){
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  const b = document.getElementById('cartBadge');
+  b.style.display = n ? 'block' : 'none'; b.textContent = n;
+}
+
+function renderCats(){
+  document.getElementById('cats').innerHTML = CATS.map(c =>
+    `<button data-cat="${c}" class="${c===cat?'active':''}">${c}</button>`).join('');
+  document.querySelectorAll('#cats button').forEach(b => b.onclick = () => {
+    cat = b.dataset.cat; renderCats(); renderProducts();
+  });
+}
+
+function renderProducts(){
+  const list = cat==='Все' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===cat);
+  document.getElementById('products').innerHTML = list.map(p => `
     <div class="card">
+      <button class="fav" onclick="toggleFav(${p.id})">${favs.includes(p.id)?'♥':'♡'}</button>
+      <img class="img" src="img/${p.id}.jpg" onerror="this.src='img/placeholder.png'">
       <h4>${p.name}</h4>
       <div class="price">${p.price} BYN</div>
-      <button onclick="book(${p.id})">Забронировать</button>
+      <button class="btn" onclick="addCart(${p.id})">В корзину</button>
     </div>`).join('');
 }
-render();
 
-document.querySelectorAll('nav button').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active'); cat=b.dataset.cat; render();
-  };
-});
-
-function book(id){
-  const p=products.find(x=>x.id===id);
-  if(tg && tg.sendData){ tg.sendData(JSON.stringify({action:'book',id:p.id,name:p.name,flavor:p.flavors[0]})); }
-  alert('Заявка: '+p.name+'. Мы свяжемся с вами.');
+function addCart(id){
+  cart[id] = (cart[id]||0)+1; saveCart();
+  if(tg) tg.HapticFeedback?.impactOccurred('light');
 }
+
+function toggleFav(id){
+  if(favs.includes(id)) favs = favs.filter(x=>x!==id); else favs.push(id);
+  saveFavs(); renderProducts();
+}
+
+function showScreen(tab){
+  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  const wrap = document.getElementById('mainWrap');
+  if(tab==='catalog'){
+    wrap.style.display='block';
+    wrap.innerHTML = `<nav id="cats"></nav><main id="products"></main>`;
+    renderCats(); renderProducts(); return;
+  }
+  wrap.style.display='block';
+  if(tab==='fav'){
+    const list = PRODUCTS.filter(p=>favs.includes(p.id));
+    wrap.innerHTML = `<div class="screen"><h3>♥ Избранное</h3>${list.length?list.map(p=>`
+      <div class="cart-row"><span>${p.name} — ${p.price} BYN</span>
+      <button onclick="addCart(${p.id})">В корзину</button></div>`).join(''):'<p>Пока пусто</p>'}</div>`;
+  }
+  if(tab==='cart'){
+    const items = Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q})).filter(x=>x.p);
+    const total = items.reduce((s,x)=>s+x.p.price*x.q,0);
+    wrap.innerHTML = `<div class="screen"><h3>🛒 Корзина</h3>
+      ${items.length?items.map(x=>`
+        <div class="cart-row">
+          <span>${x.p.name} × ${x.q} — ${(x.p.price*x.q).toFixed(1)} BYN</span>
+          <button onclick="removeCart(${x.p.id})">−</button>
+        </div>`).join(''):'<p>Корзина пуста</p>'}
+      ${items.length?`<p style="margin:12px 0;font-weight:700">Итого: ${total.toFixed(1)} BYN</p>
+      <select id="shopSel">${SHOPS.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>
+      <button class="order-btn" onclick="order()">Забронировать в точке</button>
+      <p class="note">Онлайн-оплата недоступна. Бронь действует 24 часа. Оплата при получении в магазине. Товар резервируется в выбранной точке.</p>`:''}
+    </div>`;
+  }
+  if(tab==='promo'){
+    wrap.innerHTML = `<div class="screen"><h3>🎁 Акции</h3>
+      <div class="shop-item"><b>Воскресенье — день выгоды</b><br>Скидка -10% на весь ассортимент POD-систем каждое воскресенье.</div>
+      <div class="shop-item"><b>Розыгрыш 5 Elfbar</b><br>Среди подписчиков канала <a href="https://t.me/mickeyvapee" style="color:#d8b4fe">t.me/mickeyvapee</a>. Итоги 25 декабря.</div>
+    </div>`;
+  }
+  if(tab==='shops'){
+    wrap.innerHTML = `<div class="screen"><h3>📍 Наши точки</h3>${SHOPS.map((s,i)=>`
+      <div class="shop-item"><b>${i+1}.</b> ${s}</div>`).join('')}
+      <p class="note">Работаем ежедневно 10:00–22:00. Самовывоз — бронь через корзину.</p></div>`;
+  }
+  if(tab==='profile'){
+    const u = tg?.initDataUnsafe?.user;
+    wrap.innerHTML = `<div class="screen"><h3>👤 Профиль</h3>
+      <div class="shop-item"><b>${u?.first_name || 'Гость'}</b>${u?.username?` @${u.username}`:''}<br>Telegram ID: ${u?.id || '—'}</div>
+      <div class="shop-item">Заказов в истории: ${JSON.parse(localStorage.getItem('orders')||'[]').length}</div>
+      <p class="note">Брони хранятся 24 часа. Забрать заказ можно в выбранной точке.</p></div>`;
+  }
+}
+
+function removeCart(id){
+  cart[id]--; if(cart[id]<=0) delete cart[id];
+  saveCart(); showScreen('cart');
+}
+
+function order(){
+  const sel = document.getElementById('shopSel');
+  const shop = SHOPS[sel.value];
+  const items = Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q}))
+    .map(x=>({name:x.p.name, qty:x.q, price:x.p.price}));
+  const payload = { action:'order', shop, items, total: items.reduce((s,i)=>s+i.price*i.q,0) };
+  if(tg && tg.sendData){
+    tg.sendData(JSON.stringify(payload));
+  }
+  const orders = JSON.parse(localStorage.getItem('orders')||'[]');
+  orders.push({ ...payload, date: new Date().toISOString() });
+  localStorage.setItem('orders', JSON.stringify(orders));
+  cart = {}; saveCart();
+  if(tg) tg.showPopup({ title:'Бронь отправлена', message:'Мы свяжемся с вами в Telegram. Товар ждёт в выбранной точке 24 часа.', buttons:[{type:'ok'}] });
+  showScreen('catalog');
+}
+
+document.querySelectorAll('.bottom button').forEach(b => b.onclick = () => showScreen(b.dataset.tab));
+
+renderCats(); renderProducts(); updateBadge();
 </script>
 </body>
 </html>
