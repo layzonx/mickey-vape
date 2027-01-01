@@ -7,37 +7,44 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;padding-bottom:130px}
+body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;padding-bottom:76px}
 #age{position:fixed;inset:0;background:#0b0b12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:99}
 #age button{padding:12px 28px;border-radius:12px;border:none;font-size:16px}
 #yes{background:#a855f7;color:#fff}#no{background:#333;color:#fff}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;background:#0b0b12;z-index:10;border-bottom:1px solid #222}
-header img{width:38px;height:38px;border-radius:50%;object-fit: contain; padding:2px;}
-  
-header .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px;color:#d8b4fe}
-.promo{background:linear-gradient(90deg,#7c3aed,#ec4899);padding:10px;text-alignf:center;font-weight:600;font-size:13px}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;position:sticky;top:0;background:#0b0b12;z-index:10;border-bottom:1px solid #222}
+header img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#16161f;border:1px solid #2a2a3a}
+header .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px;color:#d8b4fe;font-size:15px}
+.promo{background:linear-gradient(90deg,#7c3aed,#ec4899);padding:10px;text-align:center;font-weight:600;font-size:13px}
 nav{display:flex;gap:8px;padding:12px;overflow-x:auto}
-nav button{background:#1c1c2b;color:#fff;border:1px solid #333;border-radius:20px;padding:8px 14px;white-space:nowrap;font-size:13px}
+nav button{background:#1c1c2b;color:#fff;border:1px solid #333;border-radius:20px;padding:8px 14px;white-space:nowrap;font-size:13px;flex-shrink:0}
 nav button.active{background:#a855f7;border-color:#a855f7}
 main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 .card{background:#16161f;border-radius:16px;padding:10px;border:1px solid #2a2a3a;position:relative;display:flex;flex-direction:column}
 .card .img{width:100%;height:110px;border-radius:10px;background:#22222e;object-fit:cover;margin-bottom:8px}
 .card h4{font-size:13px;margin-bottom:4px;line-height:1.3;min-height:34px}
 .price{color:#f0abfc;font-weight:700;margin-bottom:8px;font-size:14px}
-.card .btn{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:8px;font-weight:600;font-size:12px}
-.card .btn.secondary{background:#2a2a3a;margin-top:6px}
-.fav{position:absolute;top:14px;right:14px;background:#000a;border:none;border-radius:50%;width:30px;height:30px;color:#ff5c8a;font-size:16px}
-.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a;z-index:20}
-.bottom button{flex:1;background:none;color:#aaa;border:none;padding:6px 0 8px;font-size:9px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
-.bottom button .ico{font-size:18px;line-height:1}
+.card .btn{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:8px;font-weight:600;font-size:12px;margin-top:auto}
+.fav{position:absolute;top:14px;right:14px;background:#000a;border:none;border-radius:50%;width:30px;height:30px;color:#ff5c8a;font-size:16px;display:flex;align-items:center;justify-content:center}
+
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a;z-index:20;padding:4px 0 6px}
+.bottom button{flex:1;background:none;color:#aaa;border:none;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9.5px;line-height:1.1;position:relative;white-space:nowrap}
+.bottom .ico{font-size:18px;line-height:1}
 .bottom button.active{color:#d8b4fe}
-.badge{position:absolute;top:4px;right:22%;background:#ec4899;color:#fff;border-radius:10px;font-size:10px;padding:1px 5px}
+.badge{position:absolute;top:0;left:50%;transform:translateX(2px);background:#ec4899;color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 5px;line-height:1.3;min-width:16px;text-align:center}
+
 .screen{padding:16px}
-.screen h3{margin-bottom:12px;color:#d8b4fe}
+.screen h3{margin-bottom:12px;color:#d8b4fe;font-size:18px}
 .shop-item{background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.4}
 .shop-item b{color:#f0abfc}
-.cart-row{display:flex;justify-content:space-between;align-items:center;background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px}
-.cart-row button{background:#2a2a3a;color:#fff;border:none;border-radius:8px;padding:6px 10px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px;gap:8px}
+.cart-row button{background:#2a2a3a;color:#fff;border:none;border-radius:8px;padding:6px 10px;flex-shrink:0}
+.fav-row{display:flex;align-items:center;gap:10px;background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:8px;margin-bottom:8px}
+.fav-row img{width:50px;height:50px;border-radius:8px;object-fit:cover;background:#22222e;flex-shrink:0}
+.fav-row .info{flex:1;font-size:12px;line-height:1.3}
+.fav-row .info b{display:block;font-size:13px;margin-bottom:2px}
+.fav-row .info span{color:#f0abfc;font-weight:700}
+.fav-row button{background:#a855f7;color:#fff;border:none;border-radius:8px;padding:6px 8px;font-size:11px;flex-shrink:0}
 select{width:100%;padding:10px;border-radius:10px;background:#1c1c2b;color:#fff;border:1px solid #333;margin:10px 0;font-size:13px}
 .order-btn{width:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px}
 .note{font-size:11px;color:#aaa;margin-top:8px;line-height:1.4}
@@ -163,7 +170,8 @@ function saveFavs(){ localStorage.setItem('favs', JSON.stringify(favs)); }
 function updateBadge(){
   const n = Object.values(cart).reduce((a,b)=>a+b,0);
   const b = document.getElementById('cartBadge');
-  b.style.display = n ? 'block' : 'none'; b.textContent = n;
+  b.style.display = n ? 'block' : 'none';
+  b.textContent = n;
 }
 
 function renderCats(){
@@ -208,8 +216,12 @@ function showScreen(tab){
   if(tab==='fav'){
     const list = PRODUCTS.filter(p=>favs.includes(p.id));
     wrap.innerHTML = `<div class="screen"><h3>♥ Избранное</h3>${list.length?list.map(p=>`
-      <div class="cart-row"><span>${p.name} — ${p.price} BYN</span>
-      <button onclick="addCart(${p.id})">В корзину</button></div>`).join(''):'<p>Пока пусто</p>'}</div>`;
+      <div class="fav-row">
+        <img src="img/${p.id}.jpeg" onerror="this.src='img/placeholder.png'">
+        <div class="info"><b>${p.name}</b><span>${p.price} BYN</span></div>
+        <button onclick="toggleFav(${p.id});showScreen('fav')">✕</button>
+        <button onclick="addCart(${p.id})">В корзину</button>
+      </div>`).join(''):'<p style="color:#888">Пока пусто</p>'}</div>`;
   }
   if(tab==='cart'){
     const items = Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q})).filter(x=>x.p);
@@ -219,7 +231,7 @@ function showScreen(tab){
         <div class="cart-row">
           <span>${x.p.name} × ${x.q} — ${(x.p.price*x.q).toFixed(1)} BYN</span>
           <button onclick="removeCart(${x.p.id})">−</button>
-        </div>`).join(''):'<p>Корзина пуста</p>'}
+        </div>`).join(''):'<p style="color:#888">Корзина пуста</p>'}
       ${items.length?`<p style="margin:12px 0;font-weight:700">Итого: ${total.toFixed(1)} BYN</p>
       <select id="shopSel">${SHOPS.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>
       <button class="order-btn" onclick="order()">Забронировать в точке</button>
