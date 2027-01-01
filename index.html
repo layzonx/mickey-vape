@@ -24,8 +24,11 @@ main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 .card .img{width:100%;height:110px;border-radius:10px;background:#22222e;object-fit:cover;margin-bottom:8px}
 .card h4{font-size:13px;margin-bottom:4px;line-height:1.3;min-height:34px}
 .price{color:#f0abfc;font-weight:700;margin-bottom:8px;font-size:14px}
-.card .btn{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:8px;font-weight:600;font-size:12px;margin-top:auto}
-.fav{position:absolute;top:14px;right:14px;background:#000a;border:none;border-radius:50%;width:30px;height:30px;color:#ff5c8a;font-size:16px;display:flex;align-items:center;justify-content:center}
+.card .btn{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:9px;font-weight:600;font-size:12px;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px}
+.card .btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fav{position:absolute;top:12px;right:12px;background:#000a;border:1px solid #2a2a3a;border-radius:50%;width:32px;height:32px;color:#ff5c8a;display:flex;align-items:center;justify-content:center;padding:0}
+.fav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fav.active svg{fill:#ff5c8a}
 
 .bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a;z-index:20;padding:6px 0 8px}
 .bottom button{flex:1;background:none;color:#7a7a8a;border:none;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9.5px;line-height:1.1;position:relative;white-space:nowrap;transition:color .2s}
@@ -35,19 +38,25 @@ main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 .badge{position:absolute;top:0;left:50%;transform:translateX(4px);background:#ec4899;color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 5px;line-height:1.3;min-width:16px;text-align:center}
 
 .screen{padding:16px}
-.screen h3{margin-bottom:12px;color:#d8b4fe;font-size:18px}
+.screen h3{margin-bottom:12px;color:#d8b4fe;font-size:18px;display:flex;align-items:center;gap:8px}
+.screen h3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .shop-item{background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.4}
 .shop-item b{color:#f0abfc}
 .cart-row{display:flex;justify-content:space-between;align-items:center;background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px;gap:8px}
-.cart-row button{background:#2a2a3a;color:#fff;border:none;border-radius:8px;padding:6px 10px;flex-shrink:0}
+.cart-row .qty{display:flex;align-items:center;gap:6px}
+.cart-row button{background:#2a2a3a;color:#fff;border:none;border-radius:8px;padding:6px 8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cart-row button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fav-row{display:flex;align-items:center;gap:10px;background:#16161f;border:1px solid #2a2a3a;border-radius:12px;padding:8px;margin-bottom:8px}
 .fav-row img{width:50px;height:50px;border-radius:8px;object-fit:cover;background:#22222e;flex-shrink:0}
 .fav-row .info{flex:1;font-size:12px;line-height:1.3}
 .fav-row .info b{display:block;font-size:13px;margin-bottom:2px}
 .fav-row .info span{color:#f0abfc;font-weight:700}
-.fav-row button{background:#a855f7;color:#fff;border:none;border-radius:8px;padding:6px 8px;font-size:11px;flex-shrink:0}
+.fav-row button{background:#a855f7;color:#fff;border:none;border-radius:8px;padding:6px 8px;font-size:11px;flex-shrink:0;display:flex;align-items:center;gap:4px}
+.fav-row button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fav-row button.del{background:#2a2a3a}
 select{width:100%;padding:10px;border-radius:10px;background:#1c1c2b;color:#fff;border:1px solid #333;margin:10px 0;font-size:13px}
-.order-btn{width:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px}
+.order-btn{width:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.order-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .note{font-size:11px;color:#aaa;margin-top:8px;line-height:1.4}
 </style>
 </head>
@@ -109,6 +118,18 @@ const age = document.getElementById('age');
 if (localStorage.getItem('ageOk')) age.style.display='none';
 document.getElementById('yes').onclick = () => { localStorage.setItem('ageOk','1'); age.style.display='none'; };
 document.getElementById('no').onclick = () => { if(tg) tg.close(); };
+
+const ICONS = {
+  cartPlus: '<svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2M12 9v4M10 11h4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.4 3.3 5 6.8 5c2 0 3.7 1.1 4.7 2.7C12.5 6.1 14.2 5 16.2 5c3.5 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>'
+};
 
 const PRODUCTS = [
   {id:1,name:'Жидкость Glitch Sauce',cat:'Жидкости',price:40},
@@ -199,11 +220,11 @@ function renderProducts(){
   const list = cat==='Все' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===cat);
   document.getElementById('products').innerHTML = list.map(p => `
     <div class="card">
-      <button class="fav" onclick="toggleFav(${p.id})">${favs.includes(p.id)?'♥':'♡'}</button>
+      <button class="fav ${favs.includes(p.id)?'active':''}" onclick="toggleFav(${p.id})">${ICONS.heart}</button>
       <img class="img" src="img/${p.id}.jpeg" onerror="this.src='img/placeholder.png'">
       <h4>${p.name}</h4>
       <div class="price">${p.price} BYN</div>
-      <button class="btn" onclick="addCart(${p.id})">В корзину</button>
+      <button class="btn" onclick="addCart(${p.id})">${ICONS.cartPlus} В корзину</button>
     </div>`).join('');
 }
 
@@ -228,43 +249,46 @@ function showScreen(tab){
   wrap.style.display='block';
   if(tab==='fav'){
     const list = PRODUCTS.filter(p=>favs.includes(p.id));
-    wrap.innerHTML = `<div class="screen"><h3>♥ Избранное</h3>${list.length?list.map(p=>`
+    wrap.innerHTML = `<div class="screen"><h3>${ICONS.heart} Избранное</h3>${list.length?list.map(p=>`
       <div class="fav-row">
         <img src="img/${p.id}.jpeg" onerror="this.src='img/placeholder.png'">
         <div class="info"><b>${p.name}</b><span>${p.price} BYN</span></div>
-        <button onclick="toggleFav(${p.id});showScreen('fav')">✕</button>
-        <button onclick="addCart(${p.id})">В корзину</button>
+        <button class="del" onclick="toggleFav(${p.id});showScreen('fav')">${ICONS.trash}</button>
+        <button onclick="addCart(${p.id})">${ICONS.cartPlus}</button>
       </div>`).join(''):'<p style="color:#888">Пока пусто</p>'}</div>`;
   }
   if(tab==='cart'){
     const items = Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q})).filter(x=>x.p);
     const total = items.reduce((s,x)=>s+x.p.price*x.q,0);
-    wrap.innerHTML = `<div class="screen"><h3>🛒 Корзина</h3>
+    wrap.innerHTML = `<div class="screen"><h3>${ICONS.cartPlus} Корзина</h3>
       ${items.length?items.map(x=>`
         <div class="cart-row">
           <span>${x.p.name} × ${x.q} — ${(x.p.price*x.q).toFixed(1)} BYN</span>
-          <button onclick="removeCart(${x.p.id})">−</button>
+          <div class="qty">
+            <button onclick="removeCart(${x.p.id})">${ICONS.minus}</button>
+            <button onclick="addCart(${x.p.id});showScreen('cart')">${ICONS.plus}</button>
+          </div>
         </div>`).join(''):'<p style="color:#888">Корзина пуста</p>'}
       ${items.length?`<p style="margin:12px 0;font-weight:700">Итого: ${total.toFixed(1)} BYN</p>
       <select id="shopSel">${SHOPS.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>
-      <button class="order-btn" onclick="order()">Забронировать в точке</button>
+      <button class="order-btn" onclick="order()">${ICONS.check} Забронировать в точке</button>
       <p class="note">Онлайн-оплата недоступна. Бронь действует 24 часа. Оплата при получении в магазине. Товар резервируется в выбранной точке.</p>`:''}
     </div>`;
   }
   if(tab==='promo'){
-    wrap.innerHTML = `<div class="screen"><h3>🎁 Акции</h3>
+    wrap.innerHTML = `<div class="screen"><h3>${ICONS.gift} Акции</h3>
       <div class="shop-item"><b>Воскресенье — день выгоды</b><br>Скидка -10% на весь ассортимент POD-систем каждое воскресенье.</div>
       <div class="shop-item"><b>Розыгрыш 5 Elfbar</b><br>Среди подписчиков канала <a href="https://t.me/mickeyvapee" style="color:#d8b4fe">t.me/mickeyvapee</a>. Итоги 25 декабря.</div>
     </div>`;
   }
   if(tab==='shops'){
-    wrap.innerHTML = `<div class="screen"><h3>📍 Наши точки</h3>${SHOPS.map((s,i)=>`
+    wrap.innerHTML = `<div class="screen"><h3>${ICONS.pin} Наши точки</h3>${SHOPS.map((s,i)=>`
       <div class="shop-item"><b>${i+1}.</b> ${s}</div>`).join('')}
       <p class="note">Работаем ежедневно 10:00–22:00. Самовывоз — бронь через корзину.</p></div>`;
   }
   if(tab==='profile'){
     const u = tg?.initDataUnsafe?.user;
-    wrap.innerHTML = `<div class="screen"><h3>👤 Профиль</h3>
+    wrap.innerHTML = `<div class="screen"><h3>${ICONS.user} Профиль</h3>
       <div class="shop-item"><b>${u?.first_name || 'Гость'}</b>${u?.username?` @${u.username}`:''}<br>Telegram ID: ${u?.id || '—'}</div>
       <div class="shop-item">Заказов в истории: ${JSON.parse(localStorage.getItem('orders')||'[]').length}</div>
       <p class="note">Брони хранятся 24 часа. Забрать заказ можно в выбранной точке.</p></div>`;
