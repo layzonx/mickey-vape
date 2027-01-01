@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;padding-bottom:76px}
+body{background:#0b0b12;color:#fff;font-family:system-ui,sans-serif;padding-bottom:78px}
 #age{position:fixed;inset:0;background:#0b0b12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:99}
 #age button{padding:12px 28px;border-radius:12px;border:none;font-size:16px}
 #yes{background:#a855f7;color:#fff}#no{background:#333;color:#fff}
@@ -27,11 +27,12 @@ main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 .card .btn{width:100%;background:#a855f7;color:#fff;border:none;border-radius:10px;padding:8px;font-weight:600;font-size:12px;margin-top:auto}
 .fav{position:absolute;top:14px;right:14px;background:#000a;border:none;border-radius:50%;width:30px;height:30px;color:#ff5c8a;font-size:16px;display:flex;align-items:center;justify-content:center}
 
-.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a;z-index:20;padding:4px 0 6px}
-.bottom button{flex:1;background:none;color:#aaa;border:none;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9.5px;line-height:1.1;position:relative;white-space:nowrap}
-.bottom .ico{font-size:18px;line-height:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12121a;border-top:1px solid #2a2a3a;z-index:20;padding:6px 0 8px}
+.bottom button{flex:1;background:none;color:#7a7a8a;border:none;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9.5px;line-height:1.1;position:relative;white-space:nowrap;transition:color .2s}
+.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:filter .2s}
 .bottom button.active{color:#d8b4fe}
-.badge{position:absolute;top:0;left:50%;transform:translateX(2px);background:#ec4899;color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 5px;line-height:1.3;min-width:16px;text-align:center}
+.bottom button.active svg{filter:drop-shadow(0 0 6px #a855f7)}
+.badge{position:absolute;top:0;left:50%;transform:translateX(4px);background:#ec4899;color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 5px;line-height:1.3;min-width:16px;text-align:center}
 
 .screen{padding:16px}
 .screen h3{margin-bottom:12px;color:#d8b4fe;font-size:18px}
@@ -72,12 +73,31 @@ select{width:100%;padding:10px;border-radius:10px;background:#1c1c2b;color:#fff;
 </div>
 
 <div class="bottom">
-  <button data-tab="catalog" class="active"><span class="ico">🏠</span>Каталог</button>
-  <button data-tab="fav"><span class="ico">♥</span>Избранное</button>
-  <button data-tab="cart"><span class="ico">🛒</span>Корзина<span class="badge" id="cartBadge" style="display:none">0</span></button>
-  <button data-tab="promo"><span class="ico">🎁</span>Акции</button>
-  <button data-tab="shops"><span class="ico">📍</span>Точки</button>
-  <button data-tab="profile"><span class="ico">👤</span>Профиль</button>
+  <button data-tab="catalog" class="active">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+    Каталог
+  </button>
+  <button data-tab="fav">
+    <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.4 3.3 5 6.8 5c2 0 3.7 1.1 4.7 2.7C12.5 6.1 14.2 5 16.2 5c3.5 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>
+    Избранное
+  </button>
+  <button data-tab="cart">
+    <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2"/></svg>
+    Корзина
+    <span class="badge" id="cartBadge" style="display:none">0</span>
+  </button>
+  <button data-tab="promo">
+    <svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+    Акции
+  </button>
+  <button data-tab="shops">
+    <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Точки
+  </button>
+  <button data-tab="profile">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+    Профиль
+  </button>
 </div>
 
 <script>
@@ -91,7 +111,6 @@ document.getElementById('yes').onclick = () => { localStorage.setItem('ageOk','1
 document.getElementById('no').onclick = () => { if(tg) tg.close(); };
 
 const PRODUCTS = [
-  // Жидкости
   {id:1,name:'Жидкость Glitch Sauce',cat:'Жидкости',price:40},
   {id:2,name:'Жидкость Catswill',cat:'Жидкости',price:35},
   {id:3,name:'Жидкость Lost Mary',cat:'Жидкости',price:32},
@@ -104,7 +123,6 @@ const PRODUCTS = [
   {id:10,name:'Жидкость Elfliq OGGO',cat:'Жидкости',price:38},
   {id:11,name:'Жидкость Elfliq',cat:'Жидкости',price:36},
   {id:12,name:'Жидкость Hotspot',cat:'Жидкости',price:38},
-  // Многоразовые POD
   {id:20,name:'Voopoo Vmate i3',cat:'Многоразовые POD',price:65},
   {id:21,name:'Vaporesso Xros 5 Nano',cat:'Многоразовые POD',price:125},
   {id:22,name:'Vaporesso Xros 5 Mini',cat:'Многоразовые POD',price:70},
@@ -115,7 +133,6 @@ const PRODUCTS = [
   {id:27,name:'Elfbar ELFX 2',cat:'Многоразовые POD',price:65},
   {id:28,name:'Elfbar ELFX Ultra',cat:'Многоразовые POD',price:110},
   {id:29,name:'Elfbar ELFX Mini',cat:'Многоразовые POD',price:39},
-  // Одноразки
   {id:40,name:'Monkey Vape 8000',cat:'Одноразки',price:50},
   {id:41,name:'Vozol Star 15000',cat:'Одноразки',price:60},
   {id:42,name:'Flora 18000',cat:'Одноразки',price:60},
@@ -123,7 +140,6 @@ const PRODUCTS = [
   {id:44,name:'Vozol Neon 8000',cat:'Одноразки',price:50},
   {id:45,name:'Elf Bar BC10000',cat:'Одноразки',price:55},
   {id:46,name:'IDBAR RANDM X2 15000',cat:'Одноразки',price:66},
-  // Картриджи
   {id:60,name:'Картридж Voopoo Vmate 0.7',cat:'Картриджи',price:16},
   {id:61,name:'Картридж OXVA Xlim 0.6',cat:'Картриджи',price:16},
   {id:62,name:'Картридж OXVA Xlim 0.4 Top Fill',cat:'Картриджи',price:16},
@@ -132,10 +148,8 @@ const PRODUCTS = [
   {id:65,name:'Картридж Vaporesso Xros 0.4',cat:'Картриджи',price:16},
   {id:66,name:'Картридж Vaporesso Xros 0.6',cat:'Картриджи',price:16},
   {id:67,name:'Картридж Vaporesso Xros 0.8',cat:'Картриджи',price:15.5},
-  // Паучи
   {id:80,name:'Никотиновые паучи Iceburn',cat:'Паучи',price:18},
   {id:81,name:'Никотиновые паучи Glitch',cat:'Паучи',price:20},
-  // Кальян
   {id:100,name:'Табак Северный',cat:'Кальян',price:35},
   {id:101,name:'Табак Black Burn 25г',cat:'Кальян',price:13},
   {id:102,name:'Табак Darkside 30г',cat:'Кальян',price:13},
@@ -161,7 +175,6 @@ const SHOPS = [
 
 const CATS = ['Все','Жидкости','Многоразовые POD','Одноразки','Картриджи','Паучи','Кальян'];
 let cat = 'Все';
-
 let cart = JSON.parse(localStorage.getItem('cart') || '{}');
 let favs = JSON.parse(localStorage.getItem('favs') || '[]');
 
