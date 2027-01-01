@@ -177,7 +177,7 @@ function renderProducts(){
   document.getElementById('products').innerHTML = list.map(p => `
     <div class="card">
       <button class="fav" onclick="toggleFav(${p.id})">${favs.includes(p.id)?'♥':'♡'}</button>
-      <img class="img" src="img/${p.id}.jpg" onerror="this.src='img/placeholder.png'">
+      <img class="img" src="img/${p.id}.jpeg" onerror="this.src='img/placeholder.png'">
       <h4>${p.name}</h4>
       <div class="price">${p.price} BYN</div>
       <button class="btn" onclick="addCart(${p.id})">В корзину</button>
