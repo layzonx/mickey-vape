@@ -132,6 +132,7 @@ const tg = window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand();
   if (tg.initDataUnsafe?.user) document.getElementById('uname').textContent = tg.initDataUnsafe.user.first_name || '';
 }
+
 const age = document.getElementById('age');
 if (localStorage.getItem('ageOk')) age.style.display='none';
 document.getElementById('yes').onclick = () => { localStorage.setItem('ageOk','1'); age.style.display='none'; };
@@ -255,7 +256,6 @@ function toggleCart(id){
   if(cart[id]){ delete cart[id]; }
   else { cart[id] = 1; }
   saveCart();
-  // перерисовать текущий экран
   const active = document.querySelector('.bottom button.active');
   showScreen(active ? active.dataset.tab : 'catalog');
   if(tg) tg.HapticFeedback?.impactOccurred('light');
@@ -308,7 +308,7 @@ function showScreen(tab){
           <span>${x.p.name} × ${x.q} — ${(x.p.price*x.q).toFixed(1)} BYN</span>
           <div class="qty">
             <button onclick="removeCart(${x.p.id})">${ICONS.minus}</button>
-            <button onclick="addCart(${x.p.id});showScreen('cart')">${ICONS.plus}</button>
+            <button onclick="addCart(${x.p.id})">${ICONS.plus}</button>
           </div>
         </div>`).join(''):'<p style="color:#888">Корзина пуста</p>'}
       ${items.length?`<p style="margin:12px 0;font-weight:700">Итого: ${total.toFixed(1)} BYN</p>
@@ -340,4 +340,23 @@ function showScreen(tab){
 function order(){
   const sel = document.getElementById('shopSel');
   const shop = SHOPS[sel.value];
-  const items = Object.entries(c
+  const items = Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q}))
+    .map(x=>({name:x.p.name, qty:x.q, price:x.p.price}));
+  const payload = { action:'order', shop, items, total: items.reduce((s,i)=>s+i.price*i.q,0) };
+  if(tg && tg.sendData){
+    tg.sendData(JSON.stringify(payload));
+  }
+  const orders = JSON.parse(localStorage.getItem('orders')||'[]');
+  orders.push({ ...payload, date: new Date().toISOString() });
+  localStorage.setItem('orders', JSON.stringify(orders));
+  cart = {}; saveCart();
+  if(tg) tg.showPopup({ title:'Бронь отправлена', message:'Мы свяжемся с вами в Telegram. Товар ждёт в выбранной точке 24 часа.', buttons:[{type:'ok'}] });
+  showScreen('catalog');
+}
+
+document.querySelectorAll('.bottom button').forEach(b => b.onclick = () => showScreen(b.dataset.tab));
+
+renderCats(); renderProducts(); updateBadge();
+</script>
+</body>
+</html>
